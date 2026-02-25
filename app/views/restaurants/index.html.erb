@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Restaurants</h1>
+  <%= link_to "Add a new restaurant", new_restaurant_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row">
+  <% @restaurants.each do |restaurant| %>
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= restaurant.name %></h5>
+          <p class="card-text">
+            <strong>Address:</strong> <%= restaurant.address %><br>
+            <strong>Phone:</strong> <%= restaurant.phone_number %><br>
+            <span class="badge bg-secondary"><%= restaurant.category.capitalize %></span>
+          </p>
+          <%= link_to "See details", restaurant_path(restaurant), class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

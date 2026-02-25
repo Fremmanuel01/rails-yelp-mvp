@@ -1,0 +1,38 @@
+
+<%= render "restaurant", restaurant: @restaurant %>
+
+<div class="mt-4">
+  <%= link_to "Back to restaurants", restaurants_path, class: "btn btn-secondary" %>
+  <%= link_to "Leave a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+</div>
+
+<!-- Reviews Section -->
+<div class="mt-5">
+  <h3>Reviews</h3>
+  <% if @restaurant.reviews.any? %>
+    <div class="list-group mb-4">
+      <% @restaurant.reviews.each do |review| %>
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="mb-1"><%= review.content %></p>
+              <small>Rating: <%= "⭐" * review.rating %></small>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-muted">No reviews yet. Be the first to review this restaurant!</p>
+  <% end %>
+</div>
+
+<!-- Add Review Form (Embedded) -->
+<div class="mt-4">
+  <h4>Add a Review</h4>
+  <%= simple_form_for [@restaurant, @review] do |f| %>
+    <%= f.input :content, label: "Your review" %>
+    <%= f.input :rating, collection: (0..5), prompt: "Select a rating" %>
+    <%= f.button :submit, "Submit Review", class: "btn btn-primary" %>
+  <% end %>
+</div>
